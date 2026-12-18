@@ -23,24 +23,34 @@ test.describe('AC-37 · showtimes', () => {
   }) => {
     await page.setViewportSize({ width: 375, height: 760 });
     await openPage(page, '/showtimes');
-    const films = page
-      .getByTestId('showtimes')
-      .getByRole('listitem')
-      .filter({ has: page.locator('details') });
+    const films = page.getByTestId('showtimes').getByRole('listitem');
     await expect(films).toHaveCount(4);
     const undertow = films.filter({ hasText: 'Mar de fondo (2026)' });
-    // The next screening is in sight, and the rest open under it.
-    await expect(undertow.locator('summary')).toContainText('Today, 15:00');
-    await expect(undertow.locator('summary')).toContainText('Sala Uno');
-    await undertow.getByText('+2 more').click();
-    await expect(undertow).toContainText('Sala Uno');
-    await expect(undertow).toContainText('Mon 7 Dec 15:00 · 18:30');
-    await expect(undertow).toContainText('Cine del Puerto');
-    await expect(undertow).toContainText('Tue 8 Dec 21:00');
-    await expect(undertow.getByRole('link', { name: 'Sala Uno' })).toHaveAttribute(
+    // The next screening is in sight, and the rest open in a dialog, so the wall does not move.
+    await expect(undertow.getByRole('button')).toContainText('Today, 15:00');
+    await expect(undertow.getByRole('button')).toContainText('Sala Uno');
+    await undertow.getByRole('button').click();
+    const dialog = page.getByRole('dialog', { name: 'Mar de fondo (2026)' });
+    await expect(dialog.getByRole('button', { name: 'Today' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(dialog).toContainText('Sala Uno');
+    await expect(dialog).not.toContainText('Cine del Puerto');
+    // A time picked is a ticket, with the way to the cinema's own page.
+    await dialog.getByRole('button', { name: '18:30' }).click();
+    await expect(dialog).toContainText('Today, 18:30');
+    await expect(dialog.getByRole('link')).toHaveAttribute(
       'href',
       'https://www.atlascines.com/pelicula/mar-de-fondo',
     );
+    await dialog.getByRole('button', { name: 'Tue 8 Dec' }).click();
+    await expect(dialog).toContainText('Cine del Puerto');
+    await expect(dialog.getByRole('button', { name: '21:00' })).toBeVisible();
+    await noSidewaysScroll(page);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(undertow.getByRole('button')).toBeFocused();
     await expect(page.getByRole('link', { name: 'Atlas', exact: true })).toHaveAttribute(
       'href',
       'https://www.atlascines.com/',
@@ -68,10 +78,7 @@ test.describe('AC-37 · showtimes', () => {
     await expect(page.getByTestId('summary')).toBeVisible();
     await page.getByRole('link', { name: 'Showtimes' }).click();
 
-    const ranked = page
-      .getByTestId('showtimes-ranked')
-      .getByRole('listitem')
-      .filter({ has: page.locator('details') });
+    const ranked = page.getByTestId('showtimes-ranked').getByRole('listitem');
     await expect(ranked).toHaveCount(2);
     // The new film by the director of a film this person rated 4.5 comes first.
     await expect(ranked.nth(0)).toContainText('Mar de fondo (2026)');
@@ -93,10 +100,7 @@ test.describe('AC-37 · showtimes', () => {
   }) => {
     await page.setViewportSize({ width: 375, height: 760 });
     await openPage(page, '/showtimes');
-    const films = page
-      .getByTestId('showtimes')
-      .getByRole('listitem')
-      .filter({ has: page.locator('details') });
+    const films = page.getByTestId('showtimes').getByRole('listitem');
     const city = page.getByRole('combobox', { name: 'City' });
 
     // Buenos Aires first: the cinema of Rosario does not show at all.
@@ -109,16 +113,19 @@ test.describe('AC-37 · showtimes', () => {
     await expect(films).toHaveCount(3);
     await expect(page.getByTestId('showtimes')).not.toContainText('The Lighthouse of the South');
     const mar = films.filter({ hasText: 'Mar de fondo (2026)' });
-    await expect(mar.locator('summary')).toContainText('Tue 8 Dec, 21:00');
+    await expect(mar.getByRole('button')).toContainText('Tue 8 Dec, 21:00');
     await expect(mar).toContainText('The only one');
 
     // Another city is another page of films, with its zone picked anew.
     await city.selectOption('Rosario');
     await expect(films).toHaveCount(1);
     await expect(films.first()).toContainText('The Lighthouse of the South');
-    await films.first().locator('summary').click();
-    await expect(films.first()).toContainText('Sala Litoral');
-    await expect(films.first()).not.toContainText('Sala Uno');
+    await films.first().getByRole('button').click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toContainText('Sala Litoral');
+    await expect(dialog).not.toContainText('Sala Uno');
+    await dialog.getByRole('button', { name: 'Close' }).click();
+    await expect(dialog).toHaveCount(0);
 
     expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
     await noSidewaysScroll(page);
@@ -130,13 +137,10 @@ test.describe('AC-37 · showtimes', () => {
     await page.clock.setFixedTime('2026-12-07T18:30:00Z');
     await page.setViewportSize({ width: 375, height: 760 });
     await openPage(page, '/showtimes');
-    const films = page
-      .getByTestId('showtimes')
-      .getByRole('listitem')
-      .filter({ has: page.locator('details') });
+    const films = page.getByTestId('showtimes').getByRole('listitem');
     const mar = films.filter({ hasText: 'Mar de fondo (2026)' });
     // At 15:30 in Buenos Aires, the screening of 15:00 is gone.
-    await expect(mar.locator('summary')).toContainText('Today, 18:30');
+    await expect(mar.getByRole('button')).toContainText('Today, 18:30');
 
     const days = page.getByRole('group', { name: 'Day' });
     await expect(days.getByRole('button', { name: 'Any day' })).toHaveAttribute(
@@ -145,7 +149,12 @@ test.describe('AC-37 · showtimes', () => {
     );
     await days.getByRole('button', { name: 'Tue 8 Dec' }).click();
     await expect(films).toHaveCount(1);
-    await expect(mar.locator('summary')).toContainText('Cine del Puerto');
+    await expect(mar.getByRole('button')).toContainText('Cine del Puerto');
+    // The dialog opens on the day picked.
+    await mar.getByRole('button').click();
+    await expect(
+      page.getByRole('dialog').getByRole('button', { name: 'Tue 8 Dec' }),
+    ).toHaveAttribute('aria-pressed', 'true');
     await noSidewaysScroll(page);
   });
 
