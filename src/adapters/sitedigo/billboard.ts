@@ -74,6 +74,9 @@ function recognize(index: CatalogIndex | null, titles: string[], year: number | 
 const byWhen = (a: Screening, b: Screening) =>
   a.day.localeCompare(b.day) || a.time.localeCompare(b.time) || a.cinema.localeCompare(b.cinema);
 
+// A title in capitals reads worse than the same title written normally.
+const shouting = (title: string) => title === title.toUpperCase();
+
 /**
  * The films on from `today` for `DAYS` days, by title. Null when the file is not the one
  * expected. Without a catalog the films are all there, none recognized.
@@ -100,11 +103,25 @@ export function billboardFrom(
     film.screenings.set(`${cinema}|${day}|${time}`, row.screening);
   }
 
-  const bill: FilmOnTheBill[] = [...films.values()].map(({ row, screenings }) => ({
-    title: row.titles[0] as string,
-    year: row.year,
-    catalog: recognize(index, row.titles, row.year),
-    screenings: [...screenings.values()].sort(byWhen),
+  // The source can name one film in two ways, each with its own screenings: it is on the bill
+  // once, with all of them.
+  const merged = new Map<string, FilmOnTheBill & { seen: Map<string, Screening> }>();
+  for (const [key, { row, screenings }] of films) {
+    const title = row.titles[0] as string;
+    const catalog = recognize(index, row.titles, row.year);
+    const film = merged.get(catalog?.id ?? key);
+    if (!film) {
+      const entry = { title, year: row.year, catalog, screenings: [], seen: screenings };
+      merged.set(catalog?.id ?? key, entry);
+      continue;
+    }
+    if (shouting(film.title) && !shouting(title)) film.title = title;
+    film.year ??= row.year;
+    for (const [when, screening] of screenings) film.seen.set(when, screening);
+  }
+  const bill: FilmOnTheBill[] = [...merged.values()].map(({ seen, ...film }) => ({
+    ...film,
+    screenings: [...seen.values()].sort(byWhen),
   }));
   bill.sort(
     (a, b) =>
