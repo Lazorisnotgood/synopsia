@@ -188,7 +188,7 @@ export const es: Messages = {
       'El id de catálogo de la película que elegís en Películas parecidas, el de la que elige el dado y los de las tres opciones de un grupo, para mostrar sus directores, su póster y su sinopsis, y los de las pocas películas que una comparación muestra con póster. Nuestro servidor le pide el póster a TMDB; tu navegador nunca.',
       'Cuando comparás, los ids de Wikidata de los directores y el elenco que se muestran, para traer sus nombres. Salen de las películas que ya se buscaron en el catálogo, y ningún puntaje va con ellos.',
       'Los datos de referencia son los mismos para cualquiera que entra: el pedido que los trae no lleva nada sobre vos.',
-      'La cartelera también es la misma para cualquiera que entra: nuestro servidor la lee de Sitedigo, y el pedido que la trae no lleva nada sobre vos. El orden según tu gusto se calcula en tu navegador.',
+      'La cartelera también es la misma para cualquiera que entra: nuestro servidor la lee de un archivo que armamos con lo que publican los cines, y el pedido que la trae no lleva nada sobre vos. El orden según tu gusto se calcula en tu navegador.',
       'Un nombre de usuario de Letterboxd que das para comparar: el servidor lee de Letterboxd las películas, los puntajes y los likes de ese perfil público, y no los guarda, ni siquiera en un caché. Para que nadie lo use para leer Letterboxd en cantidad, cuenta cuántas páginas pide cada dirección, y se olvida de la cuenta a los diez minutos.',
     ],
     neverHeading: 'Lo que nunca se guarda',
