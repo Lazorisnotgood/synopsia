@@ -321,6 +321,10 @@ export const en = {
     more: (n: number) => (n === 0 ? 'The only one' : `+${n.toLocaleString('en')} more`),
     dayLabel: 'Day',
     anyDay: 'Any day',
+    pickScreening: 'Pick a screening',
+    ticket: 'Your ticket out',
+    buy: "Buy on the cinema's site",
+    close: 'Close',
     today: 'Today',
     city: 'City',
     zone: 'Zone',
@@ -330,6 +334,12 @@ export const en = {
       north: 'North of it',
       west: 'West of it',
       south: 'South of it',
+    },
+    inZone: {
+      city: 'In the city',
+      north: 'North of the city',
+      west: 'West of the city',
+      south: 'South of the city',
     },
     nothingHere: 'Nothing on with this day and zone. Pick another day or zone, or all of the city.',
     day: (day: string) =>
