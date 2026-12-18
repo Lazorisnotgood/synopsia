@@ -14,6 +14,7 @@
     filmIn,
     type OrderedBill,
     type PlacePick,
+    titleIn,
   } from '#domain/showtimes.ts';
   import type { Recommendation } from '#domain/recommendations.ts';
   import BillPoster from '#ui/BillPoster.svelte';
@@ -83,6 +84,10 @@
 
   const dayName = (d: string) => (d === now.day ? i18n.t.showtimes.today : i18n.t.showtimes.day(d));
 
+  // The bill comes by its English titles; what is read in Spanish goes by the Spanish ones.
+  const byTitle = (a: { all: FilmOnTheBill }, b: { all: FilmOnTheBill }) =>
+    titleIn(a.all, i18n.locale).localeCompare(titleIn(b.all, i18n.locale), i18n.locale);
+
   const when = (updated: string) =>
     /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(updated)
       ? `${i18n.t.showtimes.day(updated.slice(0, 10))}, ${updated.slice(11, 16)}`
@@ -99,7 +104,7 @@
   {@const stars = recommendation?.stars ?? null}
   <li class="film">
     <BillPoster film={f} {stars} />
-    <strong class="title" translate="no">{f.title}{f.year === null ? '' : ` (${f.year})`}</strong>
+    <strong class="title" translate="no">{titleIn(f, i18n.locale)}{f.year === null ? '' : ` (${f.year})`}</strong>
     <button type="button" class="stub" aria-haspopup="dialog" onclick={() => (open = { film: all, stars })}>
       {#if next}
         <span class="next">{dayName(next.day)}, {next.time}</span>
@@ -147,7 +152,7 @@
       const onDay = all && filmFrom(all, now, pickedDay);
       return all && onDay ? [{ film: onDay, all }] : [];
     }}
-    {@const shown = (films: FilmOnTheBill[]) => films.flatMap(onShow)}
+    {@const shown = (films: FilmOnTheBill[]) => films.flatMap(onShow).sort(byTitle)}
 
     {#if days.length > 0}
       <div class="days" role="group" aria-label={i18n.t.showtimes.dayLabel}>

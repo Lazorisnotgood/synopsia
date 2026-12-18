@@ -38,6 +38,7 @@ const text = (x: unknown, longest: number): string | null => {
 
 interface Row {
   titles: string[];
+  spanishTitle: string | null;
   year: number | null;
   screening: Screening;
 }
@@ -59,7 +60,8 @@ function rowOf(x: unknown): Row | null {
     typeof r.year === 'number' && Number.isInteger(r.year) && r.year > 1880 && r.year < 2100
       ? r.year
       : null;
-  return { titles: [...new Set(named)], year, screening: { cinema, day, time } };
+  const spanishTitle = titles[2] || null;
+  return { titles: [...new Set(named)], spanishTitle, year, screening: { cinema, day, time } };
 }
 
 /** The one catalog film all the titles of a row point to, if there is exactly one. */
@@ -111,8 +113,16 @@ export function billboardFrom(
     const catalog = recognize(index, row.titles, row.year);
     const film = merged.get(catalog?.id ?? key);
     if (!film) {
-      const entry = { title, year: row.year, catalog, screenings: [], seen: screenings };
-      merged.set(catalog?.id ?? key, entry);
+      merged.set(catalog?.id ?? key, {
+        title,
+        ...(row.spanishTitle && row.spanishTitle !== title
+          ? { spanishTitle: row.spanishTitle }
+          : {}),
+        year: row.year,
+        catalog,
+        screenings: [],
+        seen: screenings,
+      });
       continue;
     }
     if (shouting(film.title) && !shouting(title)) film.title = title;
