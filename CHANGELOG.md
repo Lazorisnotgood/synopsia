@@ -101,6 +101,9 @@ compatibility.
 
 ### Fixed
 
+- Films that have just opened are recognized in the showtimes, "Avengers: Doomsday" and "Duna:
+  parte tres" among them: the catalog is up to date and now also keeps well-known films that have
+  not been released yet.
 - A film Letterboxd titles with British spelling, such as "The Boy in the Striped Pyjamas", is
   recognized: the catalog now keeps the British and Canadian titles Wikidata gives a film.
 - The director cards no longer show a light line along their edge, and a portrait framed tight
