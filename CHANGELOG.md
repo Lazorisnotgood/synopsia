@@ -13,6 +13,13 @@ compatibility.
   prefers Spanish lands there when it arrives from outside, and the footer links to the same page
   in the other language. The language is in the address and nowhere else: still no cookie and
   nothing stored (`docs/adr/0025`).
+- The stub of the ticket on the home page moves like paper: it rips along the perforation, bends
+  and trails as you pull it around, and glides when you throw it. With reduced motion it goes
+  straight to its place.
+- The showtimes are a wall of posters: each film with its next screening and, with your export,
+  the prediction of how much you would like it, with its range. Pick a day at the top; a
+  screening that already started no longer shows. The rest of a film's screenings open in
+  a window over the wall, a day at a time, with the times of each cinema as buttons.
 - Each film on `/similar` with a TMDB id links to where to watch it on Dónde ver, in a new tab.
   The link carries only the film's TMDB id, nothing about you.
 - The showtimes one city at a time, picked at the top of `/showtimes`, and inside Buenos Aires one
@@ -98,6 +105,9 @@ compatibility.
 
 ### Fixed
 
+- Films that have just opened are recognized in the showtimes, "Avengers: Doomsday" and "Duna:
+  parte tres" among them: the catalog is up to date and now also keeps well-known films that have
+  not been released yet.
 - A film Letterboxd titles with British spelling, such as "The Boy in the Striped Pyjamas", is
   recognized: the catalog now keeps the British and Canadian titles Wikidata gives a film.
 - The director cards no longer show a light line along their edge, and a portrait framed tight

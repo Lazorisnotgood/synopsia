@@ -310,12 +310,11 @@ export const es: Messages = {
     metaDescription:
       'Las películas en cartel esta semana en los cines de Buenos Aires, con cine, día y horario de cada función, en el orden que predicen tus puntajes de Letterboxd.',
     heading: 'Qué dan en Buenos Aires',
-    intro:
-      'Las películas en cartel en los cines de Buenos Aires desde hoy y por seis días más, con el cine, el día y el horario de cada función.',
     creditBefore: 'Cartelera de ',
     creditSeparator: (i: number, n: number) => (i === 0 ? '' : i === n - 1 ? ' y ' : ', '),
     creditAfter: (updated: string) =>
       `, actualizada el ${updated}. Confirmá el horario con el cine antes de ir.`,
+    orderedHeading: 'En el orden en que te gustarían',
     ordered:
       'En el orden en que tu perfil de gusto predice que te van a gustar, cada una con el rango donde caería tu puntaje.',
     needExport:
@@ -325,8 +324,16 @@ export const es: Messages = {
     alsoOnHeading: 'También en cartel',
     alsoOn:
       'Películas que ya viste, o que no pudimos encontrar en nuestro catálogo, así que no hay predicción para ellas.',
-    screenings: (n: number, cinemas: number) =>
-      `${n} ${n === 1 ? 'función' : 'funciones'} en ${cinemas} ${cinemas === 1 ? 'cine' : 'cines'}`,
+    range: (low: number, high: number) => `${stars(low)} a ${stars(high)}`,
+    estimate: (estimate: number) => `${stars(estimate)}★`,
+    more: (n: number) => (n === 0 ? 'La única' : `+${thousands(n)} más`),
+    dayLabel: 'Día',
+    anyDay: 'Cualquier día',
+    pickScreening: 'Elegí una función',
+    ticket: 'Tu salida',
+    buy: 'Comprar en el sitio del cine',
+    close: 'Cerrar',
+    today: 'Hoy',
     city: 'Ciudad',
     zone: 'Zona',
     wholeCity: 'Toda',
@@ -336,14 +343,24 @@ export const es: Messages = {
       west: 'Zona oeste',
       south: 'Zona sur',
     },
-    nothingHere: 'No dan nada en esta zona estos días. Elegí otra zona, o toda la ciudad.',
+    inZone: {
+      city: 'En la ciudad',
+      north: 'En zona norte',
+      west: 'En zona oeste',
+      south: 'En zona sur',
+    },
+    nothingHere:
+      'No dan nada con ese día y esa zona. Elegí otro día u otra zona, o toda la ciudad.',
+    // Without the comma after the weekday: the time that follows brings its own.
     day: (day: string) =>
-      new Date(`${day}T12:00:00Z`).toLocaleDateString('es-AR', {
-        weekday: 'short',
-        day: 'numeric',
-        month: 'short',
-        timeZone: 'UTC',
-      }),
+      new Date(`${day}T12:00:00Z`)
+        .toLocaleDateString('es-AR', {
+          weekday: 'short',
+          day: 'numeric',
+          month: 'short',
+          timeZone: 'UTC',
+        })
+        .replace(',', ''),
     missing: (...cinemas: string[]) =>
       `Esta vez la fuente no pudo leer toda la cartelera de ${joined(cinemas)}, así que pueden faltar algunas de sus películas.`,
     nothingOn: 'La fuente no tiene funciones para estos días.',
