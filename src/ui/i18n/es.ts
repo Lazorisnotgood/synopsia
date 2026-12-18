@@ -35,7 +35,7 @@ export const es: Messages = {
     import: 'Traer mi export',
     dice: 'Tirar el dado',
     compare: 'Comparar con alguien',
-    code: 'Armar mi código de perfil',
+    code: 'Mi código de perfil',
     group: 'Elegir en grupo',
     recommendations: 'Qué ver después',
     similar: 'Películas parecidas',
@@ -53,7 +53,6 @@ export const es: Messages = {
       stub: 'Talón',
       tear: 'Cortá para ver',
       open: 'Abrir',
-      hint: 'Elegí una entrada de la pila. Apretá el talón de la de adelante para cortarla.',
     },
     tickets: {
       dice: {
@@ -87,8 +86,8 @@ export const es: Messages = {
         revealSmall: 'Solo la watchlist, o el historial con puntajes',
       },
       group: {
-        line1: '¿El gusto de quién',
-        line2: 'elige esta noche?',
+        line1: '¿Quién elige',
+        line2: 'esta noche?',
         admit: 'Vale por 2 a 6',
         bring: 'Un código de perfil cada uno',
         get: 'Películas en varias watchlists',

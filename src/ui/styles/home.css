@@ -33,11 +33,6 @@
   max-width: 30em;
 }
 
-.home .hint {
-  font-size: 13px;
-  margin: 0;
-}
-
 /* Sizes inside the stack follow its width, so the ticket keeps its shape on a phone. */
 .home .stack {
   container-type: inline-size;
