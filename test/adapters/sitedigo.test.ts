@@ -100,6 +100,18 @@ describe('the billboard from Sitedigo', () => {
     expect(bill?.films[0]?.screenings.map((x) => x.time)).toEqual(['20:00', '22:00']);
   });
 
+  it('keeps the Spanish title next to the English one, when it is another', () => {
+    const bill = billboardFrom(
+      source([row(), row({ title_es: 'Same', title_en: 'Same', original_title: 'Same' })]),
+      index,
+      '2026-12-07',
+    );
+    expect(bill?.films.map((f) => [f.title, f.spanishTitle])).toEqual([
+      ['A Film', 'Una película'],
+      ['Same', undefined],
+    ]);
+  });
+
   it('still answers the showtimes when the catalog is down, without films recognized', () => {
     const bill = billboardFrom(source([row()]), null, '2026-12-07');
     expect(bill?.films.map((f) => [f.title, f.catalog])).toEqual([['A Film', null]]);
