@@ -9,6 +9,9 @@ compatibility.
 
 ### Added
 
+- A shared link to the site shows a large image, in the language of the page. Search results name
+  the site synopsia, and each tool's title says what it does in the words people search
+  (`docs/adr/0026`).
 - The site in Spanish, at `/es`: every page, in the Spanish of Buenos Aires. A browser that
   prefers Spanish lands there when it arrives from outside, and the footer links to the same page
   in the other language. The language is in the address and nowhere else: still no cookie and

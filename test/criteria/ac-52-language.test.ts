@@ -58,8 +58,8 @@ describe('AC-52 · language', () => {
       }
       expect(catalog.footer.notAffiliated).toContain('synopsia');
     }
-    expect(en.compare.pageTitle).toBe('Compare · synopsia');
-    expect(es.compare.pageTitle).toBe('Comparar · synopsia');
+    expect(en.compare.pageTitle).toBe('Letterboxd compatibility: compare film taste · synopsia');
+    expect(es.compare.pageTitle).toBe('Compatibilidad en Letterboxd: compará gustos · synopsia');
   });
 
   it('given a count of one, when a message is built, then it says one film and not one films', () => {

@@ -148,6 +148,10 @@ export const es: Messages = {
         'qué dan esta semana en los cines de Buenos Aires; con tu export, en el orden que predice tu gusto.',
     },
   },
+  share: {
+    headline: 'Herramientas de cine con tu propio export de Letterboxd',
+    imageAlt: 'synopsia: herramientas de cine con tu propio export de Letterboxd',
+  },
   footer: { notAffiliated: 'synopsia no está afiliada a Letterboxd.', privacy: 'Privacidad' },
   error: {
     kicker: (status: number) => `Anulada · ${status}`,
@@ -198,7 +202,7 @@ export const es: Messages = {
     data: 'Los datos de las películas salen de Wikidata. La población de referencia sale de puntajes de MovieLens, que son anónimos y no son sobre vos. synopsia lee un perfil público de Letterboxd solo cuando das su nombre de usuario para comparar; el resto funciona con el export que traés. Los pósters, las sinopsis y las fotos de personas salen de TMDB. Este producto usa la API de TMDB pero no está avalado ni certificado por TMDB.',
   },
   import: {
-    pageTitle: 'Traé tu export · synopsia',
+    pageTitle: 'Importá tu export de Letterboxd o IMDb · synopsia',
     metaDescription:
       'Traé tu export de Letterboxd o de IMDb a synopsia. El zip se lee en tu navegador, no se sube nunca y no hace falta una cuenta.',
     heading: 'Traé tu export de Letterboxd',
@@ -236,7 +240,7 @@ export const es: Messages = {
     },
   },
   dice: {
-    pageTitle: 'Tirar el dado · synopsia',
+    pageTitle: 'Película al azar de tu watchlist de Letterboxd · synopsia',
     metaDescription:
       'Tirá el dado sobre tu watchlist de Letterboxd: una película al azar para ver esta noche, para cuando no te decidís.',
     heading: 'Tirar el dado',
@@ -251,7 +255,7 @@ export const es: Messages = {
       'Tu watchlist está vacía. Agregá películas a tu watchlist en Letterboxd, descargá el export de nuevo y traelo otra vez.',
   },
   similar: {
-    pageTitle: 'Películas parecidas · synopsia',
+    pageTitle: 'Películas parecidas a una que te gusta · synopsia',
     metaDescription:
       'Encontrá películas parecidas a una que amás: las que puntúa igual la gente que la puntuó, con lo que tienen en común.',
     heading: 'Películas parecidas',
@@ -282,7 +286,7 @@ export const es: Messages = {
       'Las películas parecidas no están disponibles en este momento: necesitan el catálogo de películas y la población de referencia, y no se pudo llegar a alguno de los dos.',
   },
   recommendations: {
-    pageTitle: 'Qué ver después · synopsia',
+    pageTitle: 'Qué película ver después, según tus puntajes · synopsia',
     metaDescription:
       'Recomendaciones de películas a partir de tus puntajes de Letterboxd: las que no viste y tu gusto predice que te van a gustar, con un rango en estrellas.',
     heading: 'Qué ver después',
@@ -300,7 +304,7 @@ export const es: Messages = {
       'Las recomendaciones no están disponibles en este momento: necesitan el catálogo de películas y la población de referencia, y no se pudo llegar a alguno de los dos.',
   },
   showtimes: {
-    pageTitle: 'Qué dan en Buenos Aires · synopsia',
+    pageTitle: 'Cartelera de cine de Buenos Aires · synopsia',
     metaDescription:
       'Las películas en cartel esta semana en los cines de Buenos Aires, con cine, día y horario de cada función, en el orden que predicen tus puntajes de Letterboxd.',
     heading: 'Qué dan en Buenos Aires',
@@ -359,7 +363,7 @@ export const es: Messages = {
     pickAmongFilms: 'Igual podés elegir entre películas sueltas:',
   },
   compare: {
-    pageTitle: 'Comparar · synopsia',
+    pageTitle: 'Compatibilidad en Letterboxd: compará gustos · synopsia',
     metaDescription:
       '¿Qué tan compatible es tu gusto de cine con el de otra persona? Compará dos perfiles de Letterboxd: las películas en las que coinciden y en las que chocan.',
     heading: 'Comparar con alguien',
@@ -528,7 +532,7 @@ export const es: Messages = {
       'No pudimos llegar al catálogo de películas. El dado, la elección en grupo y la comparación siguen funcionando con tus películas. Lo que necesita directores, elenco o géneros va a faltar hasta que vuelva.',
   },
   code: {
-    pageTitle: 'Tu código de perfil · synopsia',
+    pageTitle: 'Compartí tu gusto de cine con un código · synopsia',
     metaDescription:
       'Convertí tu watchlist o tu historial de Letterboxd en un código de perfil para pasarle a alguien, y que compare su gusto con el tuyo.',
     heading: 'Tu código de perfil',
@@ -562,7 +566,7 @@ export const es: Messages = {
     },
   },
   group: {
-    pageTitle: 'Elegir en grupo · synopsia',
+    pageTitle: 'Elegir una película para ver en grupo · synopsia',
     metaDescription:
       'Elegí una película para ver en grupo: las que están en la watchlist de Letterboxd de más de una persona, y tres opciones para decidir.',
     heading: 'Elegir en grupo',

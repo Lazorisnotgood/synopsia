@@ -143,6 +143,12 @@ export const en = {
         'what is on in Buenos Aires cinemas this week; with your export, in the order your taste predicts.',
     },
   },
+  // The preview a shared link shows: its image is built from these words by
+  // scripts/build-share-image.ts.
+  share: {
+    headline: 'Film taste tools from your own Letterboxd export',
+    imageAlt: 'synopsia: film taste tools from your own Letterboxd export',
+  },
   footer: { notAffiliated: 'synopsia is not affiliated with Letterboxd.', privacy: 'Privacy' },
   error: {
     kicker: (status: number) => `Void · ${status}`,
@@ -193,7 +199,7 @@ export const en = {
     data: 'Film data comes from Wikidata. The reference population comes from MovieLens ratings, which are anonymous and are not about you. synopsia reads a public Letterboxd profile only when you give its username to compare with; the rest works from the export you bring. Posters, synopses and photos of people come from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.',
   },
   import: {
-    pageTitle: 'Bring your export · synopsia',
+    pageTitle: 'Import your Letterboxd or IMDb export · synopsia',
     metaDescription:
       'Bring your Letterboxd or IMDb export to synopsia. The zip is read in your browser, never uploaded, and no account is needed.',
     heading: 'Bring your Letterboxd export',
@@ -231,7 +237,7 @@ export const en = {
     },
   },
   dice: {
-    pageTitle: 'Roll the dice · synopsia',
+    pageTitle: 'Random film from your Letterboxd watchlist · synopsia',
     metaDescription:
       'Roll the dice on your Letterboxd watchlist: a random film to watch tonight, for when you cannot decide.',
     heading: 'Roll the dice',
@@ -246,7 +252,7 @@ export const en = {
       'Your watchlist is empty. Add films to your watchlist on Letterboxd, download the export again and bring it back.',
   },
   similar: {
-    pageTitle: 'Similar films · synopsia',
+    pageTitle: 'Films similar to one you love · synopsia',
     metaDescription:
       'Find films similar to one you love: the ones people who rated it rate the same way, with what they have in common.',
     heading: 'Similar films',
@@ -277,7 +283,7 @@ export const en = {
       'Similar films are not available right now: they need the film catalog and the reference population, and one of them could not be reached.',
   },
   recommendations: {
-    pageTitle: 'Watch next · synopsia',
+    pageTitle: 'What to watch next, from your ratings · synopsia',
     metaDescription:
       'Film recommendations from your Letterboxd ratings: films you have not watched that your taste predicts you would like, with a range in stars.',
     heading: 'Watch next',
@@ -295,7 +301,7 @@ export const en = {
       'Recommendations are not available right now: they need the film catalog and the reference population, and one of them could not be reached.',
   },
   showtimes: {
-    pageTitle: 'What is on in Buenos Aires · synopsia',
+    pageTitle: 'Buenos Aires showtimes, by your taste · synopsia',
     metaDescription:
       'Films on in Buenos Aires cinemas this week, with the cinema, day and time of each screening, in the order your Letterboxd ratings predict you would like them.',
     heading: 'What is on in Buenos Aires',
@@ -352,7 +358,7 @@ export const en = {
     pickAmongFilms: 'You can still pick among single films:',
   },
   compare: {
-    pageTitle: 'Compare · synopsia',
+    pageTitle: 'Letterboxd compatibility: compare film taste · synopsia',
     metaDescription:
       "How compatible is your film taste with someone else's? Compare two Letterboxd profiles: the films you agree on and the ones you clash on.",
     heading: 'Compare with someone',
@@ -518,7 +524,7 @@ export const en = {
       'We could not reach the film catalog. The dice, the group pick and the comparison still work with your films. What needs directors, cast or genres will be missing until it is back.',
   },
   code: {
-    pageTitle: 'Your profile code · synopsia',
+    pageTitle: 'Share your film taste as a profile code · synopsia',
     metaDescription:
       'Turn your Letterboxd watchlist or history into a profile code to pass to someone, so they can compare their taste with yours.',
     heading: 'Your profile code',
@@ -552,7 +558,7 @@ export const en = {
     },
   },
   group: {
-    pageTitle: 'Pick as a group · synopsia',
+    pageTitle: 'Pick a film to watch as a group · synopsia',
     metaDescription:
       'Pick a film to watch as a group: the films on the Letterboxd watchlist of more than one person, and three options to choose from.',
     heading: 'Pick as a group',

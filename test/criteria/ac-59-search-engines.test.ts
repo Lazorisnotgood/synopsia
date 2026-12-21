@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { en, type Messages } from '#ui/i18n/en.ts';
 import { es } from '#ui/i18n/es.ts';
 import { inLocale, LOCALES } from '#ui/i18n/locale.ts';
-import { SITE_URL, siteJsonLd } from '#ui/seo.ts';
+import { SHARE_IMAGE, SITE_URL, shareImage, siteJsonLd, websiteJsonLd } from '#ui/seo.ts';
 
 /** Every page the site serves, as its path: the folders under src/routes with a +page.svelte. */
 function pagePaths(dir = 'src/routes', path = ''): string[] {
@@ -17,6 +17,25 @@ function pagePaths(dir = 'src/routes', path = ''): string[] {
 }
 
 /** The section of a catalog each page takes its title and description from. */
+/** The pages a person reaches from the menu: each is one tool, named in the menu. */
+const tools = (t: Messages) => ({
+  import: t.import,
+  dice: t.dice,
+  compare: t.compare,
+  code: t.code,
+  group: t.group,
+  recommendations: t.recommendations,
+  similar: t.similar,
+  showtimes: t.showtimes,
+});
+
+/** The width and height a PNG says it has, from its header. */
+function pngSize(path: string): { width: number; height: number } {
+  const bytes = readFileSync(path);
+  expect(bytes.subarray(1, 4).toString('latin1')).toBe('PNG');
+  return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
+}
+
 const sections = (t: Messages): Record<string, { pageTitle: string; metaDescription: string }> => ({
   '/': t.home,
   '/code': t.code,
@@ -105,5 +124,52 @@ describe('AC-59 · search engines', () => {
     // It goes inside a script tag: no "<" can close it early.
     expect(JSON.stringify(data)).not.toContain('<');
     expect(JSON.stringify(spanish)).not.toContain('<');
+  });
+
+  it('given a tool page, when its title is read, then it says what the page does in the words people search, not only the name in the menu', () => {
+    for (const catalog of [en, es]) {
+      for (const [tool, { pageTitle }] of Object.entries(tools(catalog))) {
+        const name = pageTitle.replace(/ · synopsia$/, '');
+        expect(name, tool).not.toBe(catalog.nav[tool as keyof typeof catalog.nav]);
+        expect(name.split(' ').length, tool).toBeGreaterThanOrEqual(4);
+      }
+    }
+  });
+
+  it('given a link to the site shared somewhere, when its preview is built, then it shows a large image in the language of the page', () => {
+    for (const locale of LOCALES) {
+      expect(shareImage(locale)).toBe(`${SITE_URL}/share/${locale}.png`);
+      // The size the large previews use, and the one the head announces.
+      expect(pngSize(`static/share/${locale}.png`)).toEqual({
+        width: SHARE_IMAGE.width,
+        height: SHARE_IMAGE.height,
+      });
+    }
+    expect(SHARE_IMAGE).toEqual({ width: 1200, height: 630 });
+    for (const catalog of [en, es]) {
+      expect(catalog.share.imageAlt).toContain('synopsia');
+      expect(catalog.share.headline.length).toBeLessThanOrEqual(60);
+    }
+  });
+
+  it('given the home page, when a search engine looks for the name of the site, then it reads synopsia and not the host', () => {
+    for (const locale of LOCALES) {
+      const site = websiteJsonLd(locale);
+      expect(site).toMatchObject({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'synopsia',
+        url: `${SITE_URL}/`,
+      });
+      expect(JSON.stringify(site)).not.toContain('<');
+    }
+  });
+
+  it('given Google Search Console, when it checks who owns the site, then the file it asked for is served with the line it expects', () => {
+    const files = readdirSync('static').filter((f) => /^google[0-9a-f]+\.html$/.test(f));
+    expect(files).toHaveLength(1);
+    for (const file of files) {
+      expect(readFileSync(join('static', file), 'utf8')).toBe(`google-site-verification: ${file}`);
+    }
   });
 });

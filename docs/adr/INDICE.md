@@ -20,7 +20,7 @@ One line per decision record, newest last. The status is the one each record sta
 | [0014](0014-visual-direction-grindhouse.md)            | Visual direction: Grindhouse                                                         | superseded by ADR-0016                                           |
 | [0015](0015-english-only-ui.md)                        | The UI is in English only                                                            | superseded by ADR-0025                                           |
 | [0016](0016-visual-direction-box-office.md)            | Visual direction: Box office                                                         | accepted                                                         |
-| [0017](0017-search-metadata.md)                        | What search engines read                                                             | accepted                                                         |
+| [0017](0017-search-metadata.md)                        | What search engines read                                                             | accepted, no-Spanish part superseded by ADR-0025                 |
 | [0018](0018-read-public-letterboxd-profiles.md)        | synopsia reads public Letterboxd profiles, by the person's request                   | accepted, replaces ADR-0006                                      |
 | [0019](0019-one-odd-row-does-not-sink-the-rest.md)     | One odd row does not sink the rest                                                   | accepted                                                         |
 | [0020](0020-hardening-after-the-december-audit.md)     | Hardening after the December audit                                                   | accepted                                                         |
@@ -29,3 +29,4 @@ One line per decision record, newest last. The status is the one each record sta
 | [0023](0023-our-own-showtimes.md)                      | Our own showtimes: synopsia reads the cinema chains itself                           | accepted                                                         |
 | [0024](0024-the-catalog-lookup-carries-the-imdb-id.md) | The catalog lookup also carries the id IMDb gives a film                             | accepted                                                         |
 | [0025](0025-english-and-spanish-by-address.md)         | The UI is in English and Spanish, and the address says which                         | accepted                                                         |
+| [0026](0026-share-image-and-site-name.md)              | A share image, the name of the site and titles in the words people search            | accepted                                                         |
