@@ -76,16 +76,6 @@
     </div>
   </div>
 
-  <p class="band" aria-hidden="true">
-    <span>
-      {#each [0, 1, 2, 3] as turn (turn)}
-        <b>{i18n.t.home.band[0]}</b>
-        <b>{i18n.t.home.band[1]}</b>
-        <b>{i18n.t.home.band[2]}</b>
-      {/each}
-    </span>
-  </p>
-
   <div class="about">
     <div class="intro">
       <p>{i18n.t.home.intro}</p>

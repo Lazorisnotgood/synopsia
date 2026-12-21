@@ -23,7 +23,7 @@ test.describe('AC-55 · the home page says what the site is', () => {
     await expect(header.getByRole('link', { name: 'Bring my export' })).toBeVisible();
     await expect(header.getByRole('link')).toHaveCount(1);
     const heading = home.getByRole('heading', { level: 1 });
-    await expect(heading).toHaveText(/Two tastes\.\s*One ticket\./);
+    await expect(heading).toHaveText(/How close\s*are your tastes\?/);
 
     // The stack has a ticket per tool: picking another one brings it to the front, with its
     // own line and its own way in.
@@ -63,7 +63,7 @@ test.describe('AC-55 · the home page says what the site is', () => {
     await expect(front).toHaveClass(/torn/);
     const dropped = await stub.boundingBox();
     expect((dropped?.y ?? 0) - box.y).toBeGreaterThan(60);
-    await expect(home).toContainText('your own export');
+    await expect(home).toContainText('No account, no upload');
     await expect(home).toContainText('never uploaded');
 
     // How to start: three steps and a way in.

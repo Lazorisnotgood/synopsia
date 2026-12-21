@@ -66,8 +66,8 @@ export const es: Messages = {
         revealSmall: 'Una película al azar de tu watchlist',
       },
       compare: {
-        line1: 'Dos gustos.',
-        line2: 'Una entrada.',
+        line1: '¿Qué tanto',
+        line2: 'coinciden?',
         admit: 'Vale por dos',
         bring: 'Tu export y su código',
         get: 'En qué coinciden y en qué chocan',
@@ -126,12 +126,7 @@ export const es: Messages = {
         revealSmall: 'días de funciones, por cine y horario',
       },
     },
-    band: [
-      'Cineclub',
-      'Siete herramientas de cine sobre tu propio export',
-      'Sin cuenta, sin subir nada',
-    ],
-    tagline: 'Herramientas de cine que funcionan con tu propio export.',
+    tagline: 'Con tu export de Letterboxd o IMDb. Sin cuenta y sin subir nada.',
     intro:
       'Compará tu gusto con el de alguien, recibí recomendaciones y elegí qué ver. Tu export se lee en tu navegador y no se sube nunca.',
     startHeading: 'Cómo empezar',

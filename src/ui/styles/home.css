@@ -20,7 +20,8 @@
 
 .home .pitch h1 {
   font-size: clamp(40px, 11vw, 78px);
-  line-height: 0.97;
+  /* Room for the ¿ and the accents of the Spanish lines, which touch the next line at 0.97. */
+  line-height: 1.05;
   margin: 8px 0 20px;
 }
 
@@ -41,7 +42,7 @@
   max-width: 570px;
   margin-inline: auto;
   transform: rotate(-3deg);
-  /* Over the band that comes after it, so a torn stub falls in front of the band. */
+  /* Over what comes after it, so a torn stub falls in front of it. */
   z-index: 1;
 }
 
@@ -301,32 +302,6 @@
   cursor: grabbing;
 }
 
-.home .band {
-  margin: 0;
-  background: var(--highlight);
-  color: var(--ink);
-  overflow: clip;
-  white-space: nowrap;
-  padding: 12px 0;
-  font: 500 14px / 1.4 var(--text);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.home .band span {
-  display: inline-block;
-}
-
-.home .band b {
-  font-weight: 500;
-  padding-right: 20px;
-}
-
-.home .band b::after {
-  content: "/";
-  padding-left: 20px;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .home .peek {
     transition: translate 0.2s cubic-bezier(0.3, 1.5, 0.5, 1);
@@ -335,22 +310,11 @@
   .home .stub .arrow {
     animation: nudge 1.6s ease-in-out infinite;
   }
-
-  .home .band span {
-    animation: run 40s linear infinite;
-  }
 }
 
 @keyframes nudge {
   50% {
     translate: 0.6cqw 0;
-  }
-}
-
-/* The band holds its text four times: half its width is two of them, so the loop has no seam. */
-@keyframes run {
-  to {
-    transform: translateX(-50%);
   }
 }
 
