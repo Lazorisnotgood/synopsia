@@ -164,4 +164,12 @@ describe('AC-59 · search engines', () => {
       expect(JSON.stringify(site)).not.toContain('<');
     }
   });
+
+  it('given Google Search Console, when it checks who owns the site, then the file it asked for is served with the line it expects', () => {
+    const files = readdirSync('static').filter((f) => /^google[0-9a-f]+\.html$/.test(f));
+    expect(files).toHaveLength(1);
+    for (const file of files) {
+      expect(readFileSync(join('static', file), 'utf8')).toBe(`google-site-verification: ${file}`);
+    }
+  });
 });
