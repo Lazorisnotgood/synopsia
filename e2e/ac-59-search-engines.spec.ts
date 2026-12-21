@@ -46,7 +46,9 @@ test.describe('AC-59 · search engines', () => {
         '<link rel="alternate" hreflang="x-default" href="https://synopsia.vercel.app/compare"',
       );
     }
-    expect(spanish).toContain('<title>Comparar · synopsia</title>');
+    expect(spanish).toContain(
+      '<title>Compatibilidad en Letterboxd: compará gustos · synopsia</title>',
+    );
     expect(spanish).toContain('<meta property="og:locale" content="es_AR"');
     expect(english).toContain('<meta property="og:locale" content="en_US"');
   });
@@ -69,5 +71,44 @@ test.describe('AC-59 · search engines', () => {
     expect(await (await request.get('/sitemap.xml')).text()).toContain(
       '<loc>https://synopsia.vercel.app/es/compare</loc>',
     );
+  });
+
+  test('given a link shared somewhere, when its preview is built, then it has a large image in the language of the page, and the image is served', async ({
+    request,
+  }) => {
+    for (const [path, locale] of [
+      ['/', 'en'],
+      ['/es/compare', 'es'],
+    ] as const) {
+      const html = await (await request.get(path)).text();
+      const image = `https://synopsia.vercel.app/share/${locale}.png`;
+      expect(html).toContain(`<meta property="og:image" content="${image}"`);
+      expect(html).toContain('<meta property="og:image:width" content="1200"');
+      expect(html).toContain('<meta property="og:image:height" content="630"');
+      expect(html).toMatch(/<meta property="og:image:alt" content="[^"]*synopsia/);
+      expect(html).toContain('<meta name="twitter:card" content="summary_large_image"');
+      expect(html).toContain(`<meta name="twitter:image" content="${image}"`);
+      const served = await request.get(`/share/${locale}.png`);
+      expect(served.status()).toBe(200);
+      expect(served.headers()['content-type']).toBe('image/png');
+    }
+  });
+
+  test('given the home page in each language, when a search engine looks for the name of the site, then the structured data names it', async ({
+    request,
+  }) => {
+    for (const path of ['/', '/es']) {
+      const html = await (await request.get(path)).text();
+      const data = [...html.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/g)].map(
+        (m) => JSON.parse(m[1] ?? 'null'),
+      );
+      expect(data, path).toContainEqual(
+        expect.objectContaining({
+          '@type': 'WebSite',
+          name: 'synopsia',
+          url: 'https://synopsia.vercel.app/',
+        }),
+      );
+    }
   });
 });

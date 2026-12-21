@@ -44,6 +44,8 @@ This file is for agents and people who develop synopsia. To use synopsia, read t
   films of each director and cast member above their mean, and `build-labels.ts`
   asks Wikidata for the names shown next to them. `build-showtimes.ts` reads the cinema chains
   into `data/showtimes/`; the `showtimes` workflow runs it and publishes the file.
+  `build-share-image.ts` draws the image a shared link shows, from the `share` section of the
+  catalogs, into `static/share/`.
 - `docs/`: methodology and decisions (`docs/adr/`).
 
 ## Build and test
@@ -61,6 +63,7 @@ npm run rarity      # builds data/population/rarity.json: about a minute
 npm run labels      # builds data/catalog/labels.json from Wikidata: about 115 queries
 npm run people      # builds data/catalog/people.json from Wikidata: about 170 queries
 npm run showtimes   # reads the cinema chains into data/showtimes/: about 20 requests
+npm run share-image # draws static/share/{en,es}.png, the image a shared link shows
 ```
 
 ## Conventions
