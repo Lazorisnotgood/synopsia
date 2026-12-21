@@ -39,7 +39,6 @@
   <div class="hero">
     <div class="pitch">
       <h1>{ticket.line1}<br /><span>{ticket.line2}</span></h1>
-      <p class="tagline">{i18n.t.home.tagline}</p>
     </div>
 
     <div class="stack" data-testid="tickets" role="group" aria-label={i18n.t.home.ticket.stackLabel}>
@@ -75,16 +74,6 @@
       </div>
     </div>
   </div>
-
-  <p class="band" aria-hidden="true">
-    <span>
-      {#each [0, 1, 2, 3] as turn (turn)}
-        <b>{i18n.t.home.band[0]}</b>
-        <b>{i18n.t.home.band[1]}</b>
-        <b>{i18n.t.home.band[2]}</b>
-      {/each}
-    </span>
-  </p>
 
   <div class="about">
     <div class="intro">

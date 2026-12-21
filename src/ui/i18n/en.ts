@@ -61,8 +61,8 @@ export const en = {
         revealSmall: 'A random film from your watchlist',
       },
       compare: {
-        line1: 'Two tastes.',
-        line2: 'One ticket.',
+        line1: 'How close',
+        line2: 'are your tastes?',
         admit: 'Admit two',
         bring: 'Your export and their code',
         get: 'Where you agree and clash',
@@ -121,8 +121,6 @@ export const en = {
         revealSmall: 'days of screenings, by cinema and time',
       },
     },
-    band: ['Film club', 'Seven film tools on your own export', 'No account, no upload'],
-    tagline: 'Film tools that run on your own export.',
     intro:
       'Compare your taste with someone, get recommendations and pick what to watch. Your export is read in your browser and is never uploaded.',
     startHeading: 'How to start',
