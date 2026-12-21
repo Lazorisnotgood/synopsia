@@ -29,11 +29,6 @@
   color: var(--highlight);
 }
 
-.home .tagline {
-  font-size: 17px;
-  max-width: 30em;
-}
-
 /* Sizes inside the stack follow its width, so the ticket keeps its shape on a phone. */
 .home .stack {
   container-type: inline-size;

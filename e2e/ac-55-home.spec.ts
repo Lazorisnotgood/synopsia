@@ -63,7 +63,6 @@ test.describe('AC-55 · the home page says what the site is', () => {
     await expect(front).toHaveClass(/torn/);
     const dropped = await stub.boundingBox();
     expect((dropped?.y ?? 0) - box.y).toBeGreaterThan(60);
-    await expect(home).toContainText('No account, no upload');
     await expect(home).toContainText('never uploaded');
 
     // How to start: three steps and a way in.

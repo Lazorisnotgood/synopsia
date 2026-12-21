@@ -121,7 +121,6 @@ export const en = {
         revealSmall: 'days of screenings, by cinema and time',
       },
     },
-    tagline: 'From your Letterboxd or IMDb export. No account, no upload.',
     intro:
       'Compare your taste with someone, get recommendations and pick what to watch. Your export is read in your browser and is never uploaded.',
     startHeading: 'How to start',

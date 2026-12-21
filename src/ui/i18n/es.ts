@@ -126,7 +126,6 @@ export const es: Messages = {
         revealSmall: 'días de funciones, por cine y horario',
       },
     },
-    tagline: 'Con tu export de Letterboxd o IMDb. Sin cuenta y sin subir nada.',
     intro:
       'Compará tu gusto con el de alguien, recibí recomendaciones y elegí qué ver. Tu export se lee en tu navegador y no se sube nunca.',
     startHeading: 'Cómo empezar',

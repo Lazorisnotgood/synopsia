@@ -39,7 +39,6 @@
   <div class="hero">
     <div class="pitch">
       <h1>{ticket.line1}<br /><span>{ticket.line2}</span></h1>
-      <p class="tagline">{i18n.t.home.tagline}</p>
     </div>
 
     <div class="stack" data-testid="tickets" role="group" aria-label={i18n.t.home.ticket.stackLabel}>
