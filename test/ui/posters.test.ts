@@ -1,7 +1,9 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { CatalogFilm } from '#domain/catalog.ts';
+import { BANDS } from '#domain/film-pair.ts';
 import type { Film } from '#domain/history.ts';
-import { PAIR_FILMS, postersAtTheEnds, postersAtTheTop } from '#ui/posters.ts';
+import { pairPoster, postersAtTheEnds, postersAtTheTop } from '#ui/posters.ts';
 
 const film = (title: string): Film => ({ title, year: 2000 });
 const catalog = (id: string, tmdbId: string | null): CatalogFilm => ({
@@ -43,14 +45,8 @@ describe('posters next to a list of films', () => {
     expect(postersAtTheEnds([], catalogOf)).toEqual([]);
   });
 
-  it('knows the catalog film of each film pair, so the pair can show its poster', () => {
-    expect(PAIR_FILMS).toEqual({
-      enemies: 'Q1121597',
-      rivals: 'Q190956',
-      eitherWay: 'Q471169',
-      friends: 'Q171048',
-      inseparable: 'Q127367',
-    });
+  it('has a file of the site for the poster of each film pair', () => {
+    for (const band of BANDS) expect(existsSync(`static${pairPoster(band)}`)).toBe(true);
   });
 
   it('takes the first two films of a ranked list that have a poster, the ones most worth watching', () => {
