@@ -2,7 +2,7 @@
   // The comparison of two histories. A few of the films it names come with their poster, as
   // stickers: the first and last where you agree and where you clash, the bridge films and
   // the film pair.
-  import type { Band } from '#domain/film-pair.ts';
+  import { BANDS, type Band } from '#domain/film-pair.ts';
   import { catalogFilmOf, type FilmRecognition } from '#domain/film-recognition.ts';
   import type { Film, History, ImportError, Result } from '#domain/history.ts';
   import type { CodeError, SharedProfile } from '#domain/shared-profile.ts';
@@ -14,13 +14,14 @@
   import { codeErrorMessage, importErrorMessage, letterboxdErrorMessage } from '#ui/messages.ts';
   import PersonPhoto from '#ui/PersonPhoto.svelte';
   import PosterSticker from '#ui/PosterSticker.svelte';
-  import { PAIR_FILMS, postersAtTheEnds, postersAtTheTop } from '#ui/posters.ts';
+  import { pairPoster, postersAtTheEnds, postersAtTheTop } from '#ui/posters.ts';
   import { bringMyHistory, session } from '#ui/session.svelte.ts';
   import {
     type ComparedTaste,
     compareHistories,
     filmPairFor,
     openProfileCodeInAddress,
+    posterOf,
     recognizeFilmsOf,
     tasteCompatibility,
     readLetterboxdUser,
@@ -234,17 +235,21 @@
   </div>
 {/snippet}
 
-{#snippet pairLine(band: Band)}
-  {@const p = i18n.t.compare.pair.bands[band]}
-  <p class="pair-line">
-    <PosterSticker id={PAIR_FILMS[band]} tilt={band === 'friends' || band === 'rivals' ? -7 : 7} />
-    <span><strong>{p.who}</strong> · <cite translate="no">{p.film} ({p.year})</cite> · {p.how}</span>
-  </p>
+<!-- Every pair is in the page and only the named ones show: the browser asks for the five posters
+     whatever the result is, so what it asks for does not tell which one came out. -->
+{#snippet pairLines(named: Band[])}
+  {#each BANDS as band (band)}
+    {@const p = i18n.t.compare.pair.bands[band]}
+    <p class="pair-line" hidden={!named.includes(band)}>
+      <PosterSticker src={pairPoster(band)} loading="eager" tilt={band === 'friends' || band === 'rivals' ? -7 : 7} />
+      <span><strong>{p.who}</strong> · <cite translate="no">{p.film} ({p.year})</cite> · {p.how}</span>
+    </p>
+  {/each}
 {/snippet}
 
 {#snippet ends(films: Film[])}
   {#each postersAtTheEnds(films, catalogOf) as poster, i (poster.id)}
-    <PosterSticker id={poster.id} tilt={i === 0 ? -8 : 7} place={i === 0 ? 'top' : 'bottom'} />
+    <PosterSticker src={posterOf(poster.id)} tilt={i === 0 ? -8 : 7} place={i === 0 ? 'top' : 'bottom'} />
   {/each}
 {/snippet}
 
@@ -253,7 +258,7 @@
   {#if top.length > 0}
     <div class="poster-row">
       {#each top as poster, i (poster.id)}
-        <PosterSticker id={poster.id} tilt={[-3, 2, -1][i] ?? 0} place="big" />
+        <PosterSticker src={posterOf(poster.id)} tilt={[-3, 2, -1][i] ?? 0} place="big" />
       {/each}
     </div>
   {/if}
@@ -349,15 +354,12 @@
         {@const pair = filmPairFor(place)}
         <div class="film-pair" data-testid="film-pair">
           <h3>{i18n.t.compare.pair.heading}</h3>
-          {#if pair.kind === 'one'}
-            {@render pairLine(pair.band)}
-          {:else if pair.kind === 'between'}
+          {#if pair.kind === 'between'}
             <p>{i18n.t.compare.pair.between}</p>
-            {@render pairLine(pair.from)}
-            {@render pairLine(pair.to)}
-          {:else}
+          {:else if pair.kind === 'too-soon'}
             <p>{i18n.t.compare.pair.tooSoon}</p>
           {/if}
+          {@render pairLines(pair.kind === 'one' ? [pair.band] : pair.kind === 'between' ? [pair.from, pair.to] : [])}
         </div>
       {/if}
     {:else if compatibility?.status === 'unavailable'}
@@ -475,7 +477,7 @@
             {#if forA}
               {@const s = forA.stars}
               {@const poster = catalogOf(forA.film)}
-              {#if poster?.tmdbId}<PosterSticker id={poster.id} tilt={-4} place="big" />{/if}
+              {#if poster?.tmdbId}<PosterSticker src={posterOf(poster.id)} tilt={-4} place="big" />{/if}
               <p class="bridge-title" translate="no" data-testid="bridge-for-you">{name(forA.film)}</p>
               <p>
                 {s ? i18n.t.compare.bridge.theirs(s.estimate, s.interval.low, s.interval.high) : i18n.t.compare.bridge.theirsUnrated}
@@ -490,7 +492,7 @@
             {#if forB}
               {@const s = forB.stars}
               {@const poster = catalogOf(forB.film)}
-              {#if poster?.tmdbId}<PosterSticker id={poster.id} tilt={4} place="big" />{/if}
+              {#if poster?.tmdbId}<PosterSticker src={posterOf(poster.id)} tilt={4} place="big" />{/if}
               <p class="bridge-title" translate="no" data-testid="bridge-for-them">{name(forB.film)}</p>
               <p>
                 {s ? i18n.t.compare.bridge.yours(s.estimate, s.interval.low, s.interval.high) : i18n.t.compare.bridge.yoursUnrated}

@@ -139,6 +139,8 @@ compatibility.
 
 ### Security
 
+- The poster of the film pair in a comparison is now a file of the site, and the page always asks
+  for the five there are, so the requests do not tell which pair came out.
 - Only JPEG, PNG and WebP images are passed on from TMDB, with a policy that runs nothing,
   and TMDB requests time out.
 - A zip built to fill memory is refused, and a Letterboxd answer from another host is not read.

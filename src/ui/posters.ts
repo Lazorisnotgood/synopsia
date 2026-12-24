@@ -36,11 +36,5 @@ export function postersAtTheTop(
   return top;
 }
 
-/** The catalog film of each film pair, as the catalog that ships with the app names it. */
-export const PAIR_FILMS: Record<Band, string> = {
-  enemies: 'Q1121597',
-  rivals: 'Q190956',
-  eitherWay: 'Q471169',
-  friends: 'Q171048',
-  inseparable: 'Q127367',
-};
+/** The poster of each film pair, a file of the site: static/pairs/. */
+export const pairPoster = (band: Band) => `/pairs/${band}.jpg`;
