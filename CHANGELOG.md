@@ -109,6 +109,9 @@ compatibility.
 
 ### Fixed
 
+- Similar films shows its results for Pulp Fiction, Taxi Driver and 381 more, where someone directs
+  and also acts or writes the music: the page stayed empty. A comparison no longer ends in an error
+  when two favorites have the same title and year or are the same film in the catalog.
 - A screening goes away from the showtimes when it starts, also while the page stays open: the time
   was read only when the page loaded.
 - Films that have just opened are recognized in the showtimes, "Avengers: Doomsday" and "Duna:
