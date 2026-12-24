@@ -143,6 +143,9 @@ compatibility.
   for the five there are, so the requests do not tell which pair came out.
 - Only JPEG, PNG and WebP images are passed on from TMDB, with a policy that runs nothing,
   and TMDB requests time out.
+- The link to the page in the other language always stays on the site, the address counted for the
+  limit on Letterboxd reads leaves the server's memory when its ten minutes are over, and an answer
+  of the catalog lookup carries each film once.
 - A zip built to fill memory is refused, and a Letterboxd answer from another host is not read.
 - A zip is refused when its files would inflate past 50 MB in all, not only one by one, and a
   folder brought to the file field reads only the files of the export, never a video or an
