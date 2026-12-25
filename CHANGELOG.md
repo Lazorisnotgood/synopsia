@@ -109,6 +109,9 @@ compatibility.
 
 ### Fixed
 
+- Recommendations, showtimes and comparisons explain when ratings are all equal or absent,
+  and when there are no unseen favorites or bridge films to show.
+
 - A screening goes away from the showtimes when it starts, also while the page stays open: the time
   was read only when the page loaded.
 - Films that have just opened are recognized in the showtimes, "Avengers: Doomsday" and "Duna:
