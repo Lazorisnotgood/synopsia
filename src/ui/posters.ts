@@ -30,7 +30,10 @@ export function postersAtTheTop(
   const top: PosterFilm[] = [];
   for (const film of films) {
     const found = catalogOf(film);
-    if (found?.tmdbId) top.push({ id: found.id, title: film.title });
+    // Two films of a history can be the same one in the catalog: its poster goes once.
+    if (found?.tmdbId && !top.some((p) => p.id === found.id)) {
+      top.push({ id: found.id, title: film.title });
+    }
     if (top.length === count) break;
   }
   return top;

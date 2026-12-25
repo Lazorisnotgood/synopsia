@@ -78,12 +78,13 @@
 
   // A link someone sent carries their code after the #. It is opened once and taken out of the
   // address, so it does not stay in the history of the browser or get copied along by mistake.
-  $effect(() => {
+  function openTheLink() {
     const opened = openProfileCodeInAddress(location.hash);
     if (!opened) return;
     history.replaceState(history.state, '', location.pathname + location.search);
     onOpenTheirCode(opened);
-  });
+  }
+  $effect(openTheLink);
 
   // The other person's films in the catalog, only to find their posters. Yours are in the
   // session already.
@@ -104,27 +105,37 @@
   // would probably like them; until then, or without them, by the ratings alone.
   const favorites = $derived(compatibility?.status === 'done' ? compatibility.result : comparison);
 
+  // Reading a username takes a while. If something else was brought meanwhile, an export, a code
+  // or another username, that is what stays, and the old answer is dropped, its error too.
   let readingMine = $state(false);
+  let askedMine = 0;
   async function readMyUsername(event: SubmitEvent) {
     event.preventDefault();
     const username = new FormData(event.currentTarget as HTMLFormElement).get('username');
     if (typeof username !== 'string' || username.trim() === '') return;
+    const ask = ++askedMine;
+    const before = session.history;
     readingMine = true;
     notice = null;
     const read = await readLetterboxdUser(username.trim());
+    if (ask !== askedMine || session.history !== before) return;
     readingMine = false;
     if (read.ok) bringMyHistory(read.value);
     else notice = (t) => letterboxdErrorMessage(t, read.error);
   }
 
   let reading = $state(false);
+  let askedTheirs = 0;
   async function readTheirUsername(event: SubmitEvent) {
     event.preventDefault();
     const username = new FormData(event.currentTarget as HTMLFormElement).get('username');
     if (typeof username !== 'string' || username.trim() === '') return;
+    const ask = ++askedTheirs;
+    const before = other;
     reading = true;
     notice = null;
     const read = await readLetterboxdUser(username.trim());
+    if (ask !== askedTheirs || other !== before) return;
     reading = false;
     if (read.ok) other = read.value;
     else notice = (t) => letterboxdErrorMessage(t, read.error);
@@ -137,6 +148,9 @@
 </script>
 
 <Seo title={i18n.t.compare.pageTitle} description={i18n.t.compare.metaDescription} />
+
+<!-- A link opened in this same tab changes only the part after the #, and the page stays. -->
+<svelte:window onhashchange={openTheLink} />
 
 {#snippet countsOf(x: ComparedTaste['inCommon'][number])}
   {@const m = i18n.t.compare.matches}

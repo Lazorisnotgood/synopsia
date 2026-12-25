@@ -57,4 +57,12 @@ describe('posters next to a list of films', () => {
     ]);
     expect(postersAtTheTop(['B', 'E'].map(film), catalogOf)).toEqual([]);
   });
+
+  it('takes a poster once when two films of the list are the same one in the catalog', () => {
+    const sameAsA = (f: Film) => known.get(f.title === 'A again' ? 'A' : f.title);
+    expect(postersAtTheTop(['A', 'A again', 'C'].map(film), sameAsA)).toEqual([
+      { id: 'Q1', title: 'A' },
+      { id: 'Q3', title: 'C' },
+    ]);
+  });
 });

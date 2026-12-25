@@ -109,9 +109,9 @@ compatibility.
 
 ### Fixed
 
-- Recommendations, showtimes and comparisons explain when ratings are all equal or absent,
-  and when there are no unseen favorites or bridge films to show.
-
+- Similar films shows its results for Pulp Fiction, Taxi Driver and 381 more, where someone directs
+  and also acts or writes the music: the page stayed empty. A comparison no longer ends in an error
+  when two favorites have the same title and year or are the same film in the catalog.
 - A screening goes away from the showtimes when it starts, also while the page stays open: the time
   was read only when the page loaded.
 - Films that have just opened are recognized in the showtimes, "Avengers: Doomsday" and "Duna:
@@ -139,6 +139,13 @@ compatibility.
 - Films of an export without a Letterboxd URI are all kept, not only the first.
 - A profile code pasted with the quotes, backticks or final period a chat adds still opens.
 - A large file that is not an export is told apart at once.
+- The code page offers a link only when the code carries your history, which is what the comparison
+  it opens needs. A code with only your watchlist is sent as text or as a file, for Pick as a group.
+- A link with a profile code also opens when the comparison is already open in that tab.
+- A Letterboxd username that takes long to read no longer replaces the export, the code or the
+  username brought after it.
+- Recommendations, showtimes and comparisons explain when ratings are all equal or absent,
+  and when there are no unseen favorites or bridge films to show.
 
 ### Security
 
