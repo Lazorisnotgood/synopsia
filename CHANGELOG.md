@@ -136,6 +136,11 @@ compatibility.
 - Films of an export without a Letterboxd URI are all kept, not only the first.
 - A profile code pasted with the quotes, backticks or final period a chat adds still opens.
 - A large file that is not an export is told apart at once.
+- The code page offers a link only when the code carries your history, which is what the comparison
+  it opens needs. A code with only your watchlist is sent as text or as a file, for Pick as a group.
+- A link with a profile code also opens when the comparison is already open in that tab.
+- A Letterboxd username that takes long to read no longer replaces the export, the code or the
+  username brought after it.
 
 ### Security
 
